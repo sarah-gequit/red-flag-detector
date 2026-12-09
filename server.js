@@ -32,10 +32,14 @@ app.post('/api/analyze', async (req, res) => {
       return res.status(400).json({ error: 'Prompt is required' })
     }
 
+    if (!apiKey) {
+      return res.status(500).json({ error: 'API key not configured (ANTHROPIC_API_KEY manquante dans .env)' })
+    }
+
     console.log('📝 Analyzing prompt...')
 
     const message = await anthropic.messages.create({
-      model: 'claude-3-haiku-20240307',
+      model: 'claude-haiku-4-5-20251001',
       max_tokens: 1024,
       messages: [{
         role: 'user',

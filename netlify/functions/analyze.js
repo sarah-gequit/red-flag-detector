@@ -71,7 +71,7 @@ export const handler = async (event) => {
       body: JSON.stringify({ content })
     }
   } catch (error) {
-    console.error('Error:', error)
+    console.error('Error:', error.status, JSON.stringify(error.error ?? error.message))
     return {
       statusCode: 500,
       headers,

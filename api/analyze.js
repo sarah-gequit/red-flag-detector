@@ -46,7 +46,7 @@ export default async function handler(req, res) {
 
     return res.status(200).json({ content })
   } catch (error) {
-    console.error('Error:', error)
+    console.error('Error:', error.status, JSON.stringify(error.error ?? error.message))
     return res.status(500).json({ 
       error: error.message || 'Failed to analyze',
       details: error.toString()
